@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" width="100%" height="100%">
+  <!-- Car with Circular Loop Arrow in UNS Royal Blue -->
+  <g fill="none" stroke="#2563EB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Circular Arrow Arc -->
+    <path d="M 135 155 C 205 155 245 110 245 65 C 245 15 190 -5 145 10 C 138 12 130 16 125 20" />
+    <!-- Arrowhead -->
+    <path d="M 140 10 L 125 20 L 138 32" fill="#2563EB" stroke="none" />
+    
+    <!-- Car Body Profile -->
+    <path d="M 60 120 L 90 120 C 95 100 115 100 120 120 L 195 120 C 200 100 220 100 225 120 L 235 120 C 242 120 245 115 245 108 L 240 95 C 238 90 230 85 210 80 L 180 50 C 172 45 160 45 135 45 L 95 45 C 80 45 70 65 65 80 L 52 95 C 48 100 48 108 52 115 C 55 120 58 120 60 120 Z" />
+    
+    <!-- Windows -->
+    <path d="M 95 55 L 130 55 L 130 80 L 78 80 C 82 68 88 57 95 55 Z" fill="#2563EB" fill-opacity="0.15" />
+    <path d="M 140 55 L 170 55 C 178 55 185 62 195 75 L 205 80 L 140 80 Z" fill="#2563EB" fill-opacity="0.15" />
+    
+    <!-- Wheels -->
+    <circle cx="107" cy="122" r="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="8" />
+    <circle cx="210" cy="122" r="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="8" />
+    
+    <!-- Loop connection to car bottom -->
+    <path d="M 107 136 C 107 155 120 155 135 155" />
+  </g>
+  
+  <!-- Typography MOBILKU -->
+  <text x="270" y="105" font-family="'Montserrat', 'Inter', sans-serif" font-size="76" font-weight="900" fill="#1E40AF" letter-spacing="-1">MOBILKU</text>
+  <text x="274" y="145" font-family="'Inter', 'Plus Jakarta Sans', sans-serif" font-size="24" font-weight="600" fill="#2563EB" letter-spacing="1">UNS KAMPUS MADIUN</text>
+</svg>

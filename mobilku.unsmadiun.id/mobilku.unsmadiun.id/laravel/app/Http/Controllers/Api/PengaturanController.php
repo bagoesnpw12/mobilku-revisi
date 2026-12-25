@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
+use App\Models\PengaturanModel;
+use App\Repositories\PengaturanRepo;
+
+
+class PengaturanController extends Controller
+{
+    
+
+    /**
+     * update pengaturan
+     *
+     * @authenticated
+     * @bodyParam id diambil dari id(abaikan ini). No-example
+     * @group Pengaturan
+     */
+    public function update(Request $request)
+    {
+        $login_data=$request->user();
+        $req=$request->all();
+
+        //ROLE AUTHENTICATION
+        if(Gate::denies('pengaturan', $login_data)) {
+            return response('Not Allowed.', 403);
+        }
+
+        //VALIDATION
+        $validation=Validator::make($req, [
+            'data'          =>"required|array|min:1",
+            'data.*.type'   =>"required|distinct",
+            'data.*.content'=>"present"
+            
+        ]);
+        if($validation->fails()){
+            return response()->json([
+                'error' =>"VALIDATION_ERROR",
+                'data'  =>$validation->errors()->first()
+            ], 400);
+        }
+
+        //SUCCESS
+        DB::transaction(function()use($req){
+            foreach($req['data'] as $list){
+                PengaturanModel::where("type", $list['type'])->update(['content'=>$list['content']]);
+            }
+        });
+
+        return response()->json([
+            'status'=>"ok"
+        ]);
+    }
+
+    /**
+     * list pengaturan
+     *
+     * @authenticated
+     * @group Pengaturan
+     */
+    public function get(Request $request)
+    {
+        $login_data=$request->user();
+        $req=$request->all();
+
+        //ROLE AUTHENTICATION
+        if(Gate::denies('pengaturan', $login_data)) {
+            return response('Not Allowed.', 403);
+        }
+
+        //SUCCESS
+        $data=PengaturanRepo::gets();
+
+        return response()->json([
+            'data'  =>$data
+        ]);
+    }
+}

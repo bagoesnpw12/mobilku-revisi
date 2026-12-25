@@ -1,0 +1,44 @@
+================================================================================
+  PANDUAN LENGKAP HOSTING MOBILKU - UNIVERSITAS SEBELAS MARET (UNS) KAMPUS MADIUN
+================================================================================
+
+1. STRUKTUR BERKAS ZIP:
+   File zip ini sudah berisi seluruh source code backend Laravel, frontend React/Inertia
+   yang sudah ter-build (folder build/), folder images, folder storage, dan database MySQL terbaru.
+
+2. LANGKAH IMPORT DATABASE MYSQL:
+   - Buat database baru di cPanel / phpMyAdmin / Server Hosting Anda.
+   - Buka phpMyAdmin -> Pilih database yang baru dibuat -> Pilih tab "Import".
+   - Pilih file: `database_terbaru_unsmadiun_id_02.sql` yang ada di dalam zip ini.
+   - Klik "Import / Kirim". Semua tabel dan data pengguna/civitas/peran/peminjaman akan terisi otomatis.
+
+3. PENGATURAN FILE KONFIGURASI (.env):
+   Buka file `laravel/.env` di cPanel / Server Anda, lalu sesuaikan konfigurasi database:
+   -----------------------------------------------------------------------------
+   APP_NAME="Mobilku UNS Madiun"
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://mobilku.unsmadiun.id (atau domain hosting Anda)
+
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1 (atau localhost)
+   DB_PORT=3306
+   DB_DATABASE=nama_database_anda
+   DB_USERNAME=username_database_anda
+   DB_PASSWORD=password_database_anda
+   -----------------------------------------------------------------------------
+
+4. PENEMPATAN BERKAS DI CPANEL / HOSTING:
+   - OPSI A (Subdomain / Domain Utama):
+     Ekstrak seluruh isi zip ini langsung ke folder `public_html` atau folder document root subdomain Anda.
+     Pastikan file `.htaccess` dan `index.php` berada di root document folder.
+
+   - OPSI B (VPS / Nginx / Apache Standard):
+     Arahkan DocumentRoot web server ke folder root (tempat index.php berada).
+
+5. PERMISSIONS FOLDER STORAGE:
+   Pastikan folder `laravel/storage/` dan `laravel/bootstrap/cache/` memiliki permission Write (775 atau 777).
+
+================================================================================
+  Sistem Mobilku UNS Madiun Siap Digunakan Secara Online!
+================================================================================

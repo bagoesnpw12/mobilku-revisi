@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-primary: #2f73f2;
+  --color-primary-dark: #1e40af;
+  --color-primary-hover: #2563eb;
+  --color-secondary: #f5f9ff;
+  --color-canvas-soft: #f8fafc;
+  --color-lightgrey: #547593;
+  --color-slate-body: #475569;
+  --color-darkmode: #081738;
+  --color-darklight: #000f30;
+  --color-darkblue: #102d47;
+  --color-midnight: #0f172a;
+  --color-lightdarkblue: #112145;
+  --color-amber-gold: #f59e0b;
+  --color-emerald-live: #10b981;
+
+  --font-heading: 'Montserrat', sans-serif;
+  --font-sans: 'Inter', 'Plus Jakarta Sans', 'Instrument Sans', sans-serif;
+
+  /* Spacing & Breakpoint */
+  --spacing-45: 45%;
+  --breakpoint-xs: 420px;
+}
+
+@layer utilities {
+  .container {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .glass-header {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .gradient-hero-overlay {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(30, 64, 175, 0.88) 55%, rgba(16, 45, 71, 0.92) 100%);
+  }
+
+  .badge-live-pulse {
+    position: relative;
+  }
+  .badge-live-pulse::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    border-radius: inherit;
+    animation: livePulse 2s infinite ease-in-out;
+  }
+}
+
+@keyframes livePulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    color: var(--color-slate-body);
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-darkblue);
+    font-weight: 700;
+  }
+}
