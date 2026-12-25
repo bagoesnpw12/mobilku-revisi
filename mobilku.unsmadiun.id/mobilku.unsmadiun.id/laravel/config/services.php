@@ -35,4 +35,16 @@ return [
         ],
     ],
 
+
+    'wablas' => [
+        'base_url' => env('WABLAS_BASE_URL', 'https://smg.wablas.com'),
+        'token' => env('WABLAS_TOKEN', ''),
+        'secret_key' => env('WABLAS_SECRET_KEY', ''),
+        'device_id' => env('WABLAS_DEVICE_ID', ''),
+        'sender' => env('WABLAS_SENDER', ''),
+        'admin_numbers' => env('WABLAS_ADMIN_NUMBERS', ''),
+        'test_mode' => env('WABLAS_TEST_MODE', true),
+        'test_numbers' => env('WABLAS_TEST_NUMBERS', ''),
+    ],
+
 ];

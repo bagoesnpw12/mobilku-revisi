@@ -1,4 +1,4 @@
-import{c as r,q as D,r as u,j as e,$ as z,Y as o}from"./app-DHM65TtO.js";import{S as P,A as K,a as B,b as C,U as I}from"./app-sidebar-BA5V9_rx.js";import{C as R}from"./car-oYnigxy9.js";import{C as O}from"./clock-C2kCiTuh.js";import{G as U,F as $}from"./gauge-BcWpAoPE.js";/* empty css            */import"./button-DHmQQT2U.js";import"./user-BDpmDXJQ.js";/**
+import{c as r,q as D,r as u,j as e,$ as z,Y as o}from"./app-dviAfScn.js";import{S as P,A as K,a as B,b as C,U as I}from"./app-sidebar-bM2KAmjL.js";import{C as R}from"./car-B8mnKscA.js";import{C as O}from"./clock-CXLehsg2.js";import{G as U,F as $}from"./gauge-Cn5tBO84.js";/* empty css            */import"./button-BLT729sN.js";import"./user-YplQ6boc.js";/**
  * @license lucide-react v0.475.0 - ISC
  *
  * This source code is licensed under the ISC license.

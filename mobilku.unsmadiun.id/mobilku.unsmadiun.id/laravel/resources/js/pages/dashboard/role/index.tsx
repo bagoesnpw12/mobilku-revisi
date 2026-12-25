@@ -102,7 +102,7 @@ export default function Page() {
         <SidebarProvider>
             <Head title="Manajemen Peran & Hak Akses — Mobilku UNS Kampus Madiun" />
             <AppSidebar variant="inset" />
-            <SidebarInset className="bg-slate-100/70 min-h-screen">
+            <SidebarInset className="bg-slate-100/70 min-h-screen min-w-0 overflow-x-hidden">
                 
                 {/* 1. TOP HEADER BAR (Matching Ruangku reference) */}
                 <header className="bg-[#0b1a3d] text-white px-4 sm:px-6 py-3.5 border-b border-slate-800 flex items-center justify-between shadow-md">
@@ -290,7 +290,7 @@ const Table = (props) => {
     })
 
     return (
-        <div className="rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
+        <div className="rounded-2xl border border-slate-200 overflow-x-auto shadow-2xs">
             <TablePagination
                 dataSource={props.dataSource}
                 filter={props.filter}

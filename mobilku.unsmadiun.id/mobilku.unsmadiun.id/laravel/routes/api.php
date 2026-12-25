@@ -18,6 +18,7 @@ Route::controller(FileController::class)->prefix("/file")->group(function(){
 Route::controller(PengaturanController::class)->prefix("/pengaturans")->group(function(){
     Route::put("/", "update");
     Route::get("/", "get");
+    Route::post("/test-wa", "test_wa");
 });
 
 //ROLE

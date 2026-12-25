@@ -71,8 +71,8 @@ class PinjamMobilController extends Controller
         }
 
         //SUCCESS
-        DB::transaction(function()use($req){
-            PinjamMobilModel::create([
+        $created = DB::transaction(function()use($req){
+            return PinjamMobilModel::create([
                 'user_id'   =>$req['user_id'],
                 'tgl_pinjam'=>$req['tgl_pinjam'],
                 'jam_mulai' =>$req['jam_mulai'],
@@ -84,8 +84,22 @@ class PinjamMobilController extends Controller
             ]);
         });
 
+        $created->loadMissing('user');
+        $peminjam = $created->user->name ?? ('User #' . $created->user_id);
+        $waMsg = \App\Services\WhatsAppService::renderTemplate('submit', [
+            'id' => $created->id,
+            'nama_peminjam' => $peminjam,
+            'kegiatan' => $created->kegiatan,
+            'tgl_pinjam' => $created->tgl_pinjam,
+            'jam_mulai' => substr((string) $created->jam_mulai, 0, 5),
+            'jam_selesai' => substr((string) $created->jam_selesai, 0, 5),
+            'link_sistem' => url('/dashboard/pinjam_mobils'),
+        ]);
+        $waResult = \App\Services\WhatsAppService::sendToAdmin($waMsg);
+
         return response()->json([
-            'status'=>"ok"
+            'status'=>"ok",
+            'whatsapp' => $waResult,
         ]);
     }
 
@@ -233,8 +247,33 @@ class PinjamMobilController extends Controller
             PinjamMobilModel::where("id", $req['id'])->update($data_update);
         });
 
+        $fresh = PinjamMobilModel::with('user')->find($id);
+        $waResult = null;
+        if ($fresh) {
+            $peminjam = $fresh->user->name ?? ('User #' . $fresh->user_id);
+            $vars = [
+                'id' => $fresh->id,
+                'nama_peminjam' => $peminjam,
+                'nama_kendaraan' => $fresh->nama_kendaraan ?: 'Belum ditentukan',
+                'kegiatan' => $fresh->kegiatan,
+                'tgl_pinjam' => $fresh->tgl_pinjam,
+                'jam_mulai' => substr((string) $fresh->jam_mulai, 0, 5),
+                'jam_selesai' => substr((string) $fresh->jam_selesai, 0, 5),
+                'km_awal' => $fresh->km_awal !== null ? number_format((int) $fresh->km_awal) : '-',
+                'link_sistem' => url('/dashboard/pinjam_mobils'),
+            ];
+            if ($fresh->status === 'ditolak' || $fresh->status === 'reject') {
+                $msg = \App\Services\WhatsAppService::renderTemplate('reject', $vars);
+                $waResult = \App\Services\WhatsAppService::sendToBorrower($fresh, $msg);
+            } elseif (in_array($fresh->status, ['disetujui', 'approved', 'proses_peminjaman', 'dipinjam'], true)) {
+                $msg = \App\Services\WhatsAppService::renderTemplate('approve', $vars);
+                $waResult = \App\Services\WhatsAppService::sendToBorrower($fresh, $msg);
+            }
+        }
+
         return response()->json([
-            'status'=>"ok"
+            'status'=>"ok",
+            'whatsapp' => $waResult,
         ]);
     }
 
@@ -543,9 +582,21 @@ class PinjamMobilController extends Controller
 
         $fresh = $pinjam->fresh('user');
         $peminjam = $fresh->user->nama_lengkap ?? $fresh->user->name ?? ('User #' . $fresh->user_id);
-        $waResult = \App\Services\WhatsAppService::sendToAdmin(
-            "✅ *MOBILKU - Peminjaman Selesai*\nID: #{$fresh->id}\nPeminjam: {$peminjam}\nKendaraan: {$fresh->nama_kendaraan}\nKM: {$kmAwal} -> {$kmAkhir} ({$jarak} km)\nEstimasi BBM: {$estimasiBbm} liter\nKoordinat Kembali: {$fresh->koordinat_akhir}"
-        );
+        $waFinishMsg = \App\Services\WhatsAppService::renderTemplate('finish', [
+            'id' => $fresh->id,
+            'nama_peminjam' => $peminjam,
+            'nama_kendaraan' => $fresh->nama_kendaraan ?: '-',
+            'km_awal' => number_format($kmAwal),
+            'km_akhir' => number_format($kmAkhir),
+            'jarak' => $jarak,
+            'estimasi_bbm' => $estimasiBbm,
+            'koordinat_akhir' => $fresh->koordinat_akhir ?: '-',
+            'link_sistem' => url('/dashboard/riwayat_peminjaman'),
+        ]);
+        $waResult = \App\Services\WhatsAppService::sendToBorrower($fresh, $waFinishMsg);
+        if (!\App\Services\WhatsAppService::getSettings()['test_mode']) {
+            \App\Services\WhatsAppService::sendToAdmin($waFinishMsg);
+        }
 
         return response()->json([
             'status' => 'ok',

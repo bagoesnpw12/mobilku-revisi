@@ -51,7 +51,7 @@ class PengaturanController extends Controller
         //SUCCESS
         DB::transaction(function()use($req){
             foreach($req['data'] as $list){
-                PengaturanModel::where("type", $list['type'])->update(['content'=>$list['content']]);
+                PengaturanModel::updateOrCreate(['type' => $list['type']], ['content' => $list['content'] ?? '']);
             }
         });
 
@@ -82,5 +82,38 @@ class PengaturanController extends Controller
         return response()->json([
             'data'  =>$data
         ]);
+    }
+
+    public function test_wa(Request $request)
+    {
+        $login_data = $request->user();
+        if (Gate::denies('pengaturan', $login_data)) {
+            return response('Not Allowed.', 403);
+        }
+
+        $targetInput = $request->input('phone', '');
+        $settings = \App\Services\WhatsAppService::getSettings();
+        $targets = !empty($targetInput)
+            ? \App\Services\WhatsAppService::parsePhones($targetInput)
+            : (!empty($settings['test_numbers']) ? $settings['test_numbers'] : $settings['admin_numbers']);
+
+        if (empty($targets)) {
+            return response()->json([
+                'sent' => false,
+                'reason' => 'Nomor tujuan tes WA kosong atau tidak valid (hanya nomor personal, bukan grup).',
+            ], 400);
+        }
+
+        $message = $request->input('message') ?: (
+            "*[Mobilku UNS] TES KONEKSI WHATSAPP (PERSONAL)*\n\n"
+            . "Halo Developer,\n"
+            . "Gateway Wablas Mobilku UNS Madiun berhasil terhubung!\n"
+            . "Mode: " . ($settings['test_mode'] ? 'TESTING' : 'LIVE (Sinkron Akun)') . "\n"
+            . "Waktu: " . now()->format('d/m/Y H:i:s') . " WIB\n"
+            . "Portal: https://mobilku.unsmadiun.id"
+        );
+
+        $result = \App\Services\WhatsAppService::sendToNumbers($targets, $message);
+        return response()->json($result, $result['sent'] ? 200 : 500);
     }
 }

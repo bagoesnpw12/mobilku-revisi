@@ -150,7 +150,7 @@ export function PinjamMobilProgressStepper({
             </div>
 
             <div className="relative isolate z-0 pt-2 pb-1 overflow-x-auto">
-                <div className="min-w-[520px] relative flex items-start justify-between">
+                <div className="min-w-[440px] sm:min-w-0 relative flex items-start justify-between">
                     <div className="absolute top-4 left-6 right-6 h-1 bg-slate-200 rounded-full" />
                     <div
                         className="absolute top-4 left-6 h-1 rounded-full bg-emerald-600 transition-all duration-300"
@@ -178,7 +178,7 @@ export function PinjamMobilProgressStepper({
                         }
 
                         return (
-                            <div key={stage.key} className="relative z-10 flex flex-col items-center text-center w-28">
+                            <div key={stage.key} className="relative z-10 flex flex-col items-center text-center w-20 sm:w-28 shrink-0">
                                 <div
                                     className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shadow-xs transition-all ${circleClass}`}
                                 >
