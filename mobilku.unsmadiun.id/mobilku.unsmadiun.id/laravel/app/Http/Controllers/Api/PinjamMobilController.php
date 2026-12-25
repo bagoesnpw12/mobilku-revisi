@@ -316,7 +316,8 @@ class PinjamMobilController extends Controller
             'per_page'  =>"nullable|integer|min:1",
             'user_id'   =>"nullable",
             'status'    =>"nullable",
-            'sumber_dana_kegiatan'  =>"nullable"
+            'sumber_dana_kegiatan'  =>"nullable",
+            'q'                     =>"nullable|string"
         ]);
         if($validation->fails()){
             return response()->json([

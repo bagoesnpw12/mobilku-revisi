@@ -47,7 +47,7 @@ export default function RiwayatPeminjamanPage() {
         <SidebarProvider>
             <Head title="Riwayat Peminjaman" />
             <AppSidebar />
-            <SidebarInset className="bg-slate-50/70">
+            <SidebarInset className="bg-slate-50/70 min-w-0 overflow-x-hidden">
                 <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 bg-white/90 backdrop-blur px-4 sm:px-6">
                     <div className="flex items-center gap-3">
                         <SidebarTrigger className="-ml-1" />

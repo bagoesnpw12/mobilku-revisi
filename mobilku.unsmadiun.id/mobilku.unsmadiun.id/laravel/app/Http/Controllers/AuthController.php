@@ -158,6 +158,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerate();
 
-        return response("Unauthenticated.", 401);
+        return response()->json(['status' => 'ok']);
     }
 }

@@ -18,8 +18,11 @@ export function UserMenuContent({ user }: UserMenuContentProps) {
 
     const handleLogout = () => {
         auth_request.logout()
+        .then(() => {
+            window.location.href="/"
+        })
         .catch(err=>{
-            if(err.response.status==401){
+            if(err?.response?.status==401){
                 window.location.href="/"
             }
         })
@@ -59,10 +62,10 @@ export function UserMenuContent({ user }: UserMenuContentProps) {
                 </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
-                <Link className="block w-full" method="post" as="button" onClick={handleLogout}>
+                <button type="button" className="flex w-full items-center cursor-pointer" onClick={handleLogout}>
                     <LogOut className="mr-2" />
                     Log out
-                </Link>
+                </button>
             </DropdownMenuItem>
         </>
     );

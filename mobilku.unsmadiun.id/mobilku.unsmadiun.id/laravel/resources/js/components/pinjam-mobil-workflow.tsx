@@ -149,7 +149,7 @@ export function PinjamMobilProgressStepper({
                 </div>
             </div>
 
-            <div className="relative pt-2 pb-1 overflow-x-auto">
+            <div className="relative isolate z-0 pt-2 pb-1 overflow-x-auto">
                 <div className="min-w-[520px] relative flex items-start justify-between">
                     <div className="absolute top-4 left-6 right-6 h-1 bg-slate-200 rounded-full" />
                     <div
